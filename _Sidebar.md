@@ -1,6 +1,9 @@
 # Table of Contents
 
 - [[Getting Started]]
+
+## Services
+
 - [[Albums]]
 - [[Artists]]
 - [[Audiobooks]]
