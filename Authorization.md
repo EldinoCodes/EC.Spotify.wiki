@@ -10,7 +10,7 @@ IAuthorizationService authorization = spotifyClient.Authorization;
 
 ## Methods
 
-### `Validate`
+### `ValidateAsync`
 
 ```csharp
 Task<string?> Validate(CancellationToken cancellationToken = default);
@@ -23,7 +23,7 @@ Validates the current authentication state and determines whether user authoriza
 **Usage example:**
 
 ```csharp
-var authUrl = await spotifyClient.Authorization.Validate(cancellationToken);
+var authUrl = await spotifyClient.Authorization.ValidateAsync(cancellationToken);
 
 if (!string.IsNullOrEmpty(authUrl))
 {
