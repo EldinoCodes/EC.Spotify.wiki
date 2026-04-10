@@ -10,7 +10,6 @@
 - [[Authorization]]
 - [[Chapters]]
 - [[Episodes]]
-- [[Getting Started]]
 - [[Library]]
 - [[Player]]
 - [[Playlists]]
