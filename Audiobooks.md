@@ -6,7 +6,7 @@
 IAudiobookService audiobooks = spotifyClient.Audiobooks;
 ```
 
----
+***
 
 ## Methods
 
@@ -15,7 +15,7 @@ IAudiobookService audiobooks = spotifyClient.Audiobooks;
 | `AudiobookGetAsync` | `SpotifyResult<Audiobook>` | Retrieves a single audiobook by ID |
 | `AudiobookChapterGetAllAsync` | `SpotifyResult<SpotifyPageResult<Chapter>>` | Retrieves a paginated list of chapters for an audiobook |
 
----
+***
 
 ### `AudiobookGetAsync`
 
@@ -25,10 +25,10 @@ Task<SpotifyResult<Audiobook>> AudiobookGetAsync(string? id, CancellationToken c
 
 Retrieves the details of an audiobook by its Spotify identifier asynchronously. Does not throw for missing audiobooks — check `IsSuccess` on the result.
 
-- **Parameters:**
-  - `id` — The Spotify audiobook ID. Can be null to indicate no audiobook is specified.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<Audiobook>` with the audiobook details if found; otherwise, the result indicates an error or missing item.
+*   **Parameters:**
+    *   `id` — The Spotify audiobook ID. Can be null to indicate no audiobook is specified.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<Audiobook>` with the audiobook details if found; otherwise, the result indicates an error or missing item.
 
 **Usage example:**
 
@@ -41,7 +41,7 @@ else
     Console.WriteLine($"Error: {result.Error}");
 ```
 
----
+***
 
 ### `AudiobookChapterGetAllAsync`
 
@@ -51,12 +51,12 @@ Task<SpotifyResult<SpotifyPageResult<Chapter>>> AudiobookChapterGetAllAsync(stri
 
 Retrieves a paginated list of chapters for the specified audiobook asynchronously.
 
-- **Parameters:**
-  - `id` — The Spotify audiobook ID.
-  - `limit` — Maximum number of chapters to return. Default is `20`.
-  - `offset` — Index of the first chapter to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<SpotifyPageResult<Chapter>>` containing the page of chapters.
+*   **Parameters:**
+    *   `id` — The Spotify audiobook ID.
+    *   `limit` — Maximum number of chapters to return. Default is `20`.
+    *   `offset` — Index of the first chapter to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<SpotifyPageResult<Chapter>>` containing the page of chapters.
 
 **Usage example:**
 
@@ -72,7 +72,7 @@ if (result.IsSuccess)
         Console.WriteLine($"Chapter {chapter.ChapterNumber}: {chapter.Name}");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -96,7 +96,7 @@ var json = await spotifyClient.Audiobooks.AudiobookGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `AudiobookGetRawAsync`
 
@@ -106,10 +106,10 @@ Task<string?> AudiobookGetRawAsync(string? id, CancellationToken cancellationTok
 
 Retrieves raw audiobook JSON from Spotify asynchronously by audiobook identifier.
 
-- **Parameters:**
-  - `id` — The Spotify audiobook ID. Can be null to indicate no audiobook is specified.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify audiobook ID. Can be null to indicate no audiobook is specified.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -118,7 +118,7 @@ var json = await spotifyClient.Audiobooks.AudiobookGetRawAsync("7iHfbu1YPACw6oZP
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `AudiobookChapterGetAllRawAsync`
 
@@ -128,12 +128,12 @@ Task<string?> AudiobookChapterGetAllRawAsync(string? id, int? limit = 20, int? o
 
 Retrieves raw paginated chapter JSON for the specified audiobook from Spotify asynchronously.
 
-- **Parameters:**
-  - `id` — The Spotify audiobook ID.
-  - `limit` — Maximum number of chapters to return. Default is `20`.
-  - `offset` — Index of the first chapter to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify audiobook ID.
+    *   `limit` — Maximum number of chapters to return. Default is `20`.
+    *   `offset` — Index of the first chapter to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -145,7 +145,7 @@ var json = await spotifyClient.Audiobooks.AudiobookChapterGetAllRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyAudiobookSaveAsync`
 
@@ -156,7 +156,7 @@ var json = await spotifyClient.Audiobooks.AudiobooksGetAllRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyAudiobookSaveAsync`
 
@@ -166,10 +166,10 @@ Task<SpotifyResult<List<bool>>> MyAudiobookSaveAsync(List<string> audiobookIds, 
 
 Saves audiobooks to the current user's library. Requires the `user-library-modify` scope.
 
-- **Parameters:**
-  - `audiobookIds` — List of Spotify audiobook IDs to save.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<List<bool>>` with a boolean for each audiobook indicating success.
+*   **Parameters:**
+    *   `audiobookIds` — List of Spotify audiobook IDs to save.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<List<bool>>` with a boolean for each audiobook indicating success.
 
 **Usage example:**
 
@@ -182,7 +182,7 @@ if (result.IsSuccess)
     Console.WriteLine($"Saved {result.Data?.Count} audiobook(s)");
 ```
 
----
+***
 
 ### `MyAudiobookRemoveAsync`
 
@@ -192,10 +192,10 @@ Task<SpotifyResult<List<bool>>> MyAudiobookRemoveAsync(List<string> audiobookIds
 
 Removes audiobooks from the current user's library. Requires the `user-library-modify` scope.
 
-- **Parameters:**
-  - `audiobookIds` — List of Spotify audiobook IDs to remove.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<List<bool>>` with a boolean for each audiobook indicating success.
+*   **Parameters:**
+    *   `audiobookIds` — List of Spotify audiobook IDs to remove.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<List<bool>>` with a boolean for each audiobook indicating success.
 
 **Usage example:**
 
@@ -208,7 +208,7 @@ if (result.IsSuccess)
     Console.WriteLine($"Removed {result.Data?.Count} audiobook(s)");
 ```
 
----
+***
 
 ### `MyAudiobookContainsAsync`
 
@@ -218,10 +218,10 @@ Task<SpotifyResult<List<bool>>> MyAudiobookContainsAsync(List<string> audiobookI
 
 Checks whether the specified audiobooks are saved in the current user's library. Requires the `user-library-read` scope.
 
-- **Parameters:**
-  - `audiobookIds` — List of Spotify audiobook IDs to check.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<List<bool>>` with a boolean for each audiobook indicating if it is saved.
+*   **Parameters:**
+    *   `audiobookIds` — List of Spotify audiobook IDs to check.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<List<bool>>` with a boolean for each audiobook indicating if it is saved.
 
 **Usage example:**
 

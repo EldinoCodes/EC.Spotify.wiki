@@ -1,16 +1,19 @@
 # Table of Contents
-- [[Getting Started|GettingStarted]]
+
+*   \[\[Getting Started|GettingStarted]]
+
 # Services
-- [[Albums]]
-- [[Artists]]
-- [[Audiobooks]]
-- [[Authorization]]
-- [[Chapters]]
-- [[Episodes]]
-- [[Library]]
-- [[Player]]
-- [[Playlists]]
-- [[Search]]
-- [[Shows]]
-- [[Tracks]]
-- [[User]]
+
+*   \[\[Albums]]
+*   \[\[Artists]]
+*   \[\[Audiobooks]]
+*   \[\[Authorization]]
+*   \[\[Chapters]]
+*   \[\[Episodes]]
+*   \[\[Library]]
+*   \[\[Player]]
+*   \[\[Playlists]]
+*   \[\[Search]]
+*   \[\[Shows]]
+*   \[\[Tracks]]
+*   \[\[User]]

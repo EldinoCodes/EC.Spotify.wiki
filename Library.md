@@ -8,7 +8,7 @@ ILibraryService library = spotifyClient.Library;
 
 Items are identified using `ReferenceItem`, which wraps a Spotify ID and a `ReferenceItemType` to build the appropriate Spotify URI automatically.
 
----
+***
 
 ## `ReferenceItem`
 
@@ -29,7 +29,7 @@ var item = new ReferenceItem { Id = "4aawyAB9vmqN3uQ7FjRGTy", Type = ReferenceIt
 | `Track` | `track` |
 | `User` | `user` |
 
----
+***
 
 ## Methods
 
@@ -42,7 +42,7 @@ var item = new ReferenceItem { Id = "4aawyAB9vmqN3uQ7FjRGTy", Type = ReferenceIt
 | `LibraryRemoveAsync` | `user-library-modify` | `SpotifyResult<bool>` | Removes a single item from the library |
 | `LibraryRemoveAllAsync` | `user-library-modify` | `SpotifyResult<List<bool>>` | Removes multiple items in batches of up to 40 |
 
----
+***
 
 ### `LibraryAddAsync`
 
@@ -61,7 +61,7 @@ var result = await spotifyClient.Library.LibraryAddAsync(item, cancellationToken
 Console.WriteLine(result.IsSuccess && result.Data ? "Saved" : "Failed");
 ```
 
----
+***
 
 ### `LibraryAddAllAsync`
 
@@ -87,7 +87,7 @@ if (result.IsSuccess)
         Console.WriteLine($"Item {i}: {(result.Data[i] ? "saved" : "failed")}");
 ```
 
----
+***
 
 ### `LibraryCheckAsync`
 
@@ -106,7 +106,7 @@ var result = await spotifyClient.Library.LibraryCheckAsync(item, cancellationTok
 Console.WriteLine(result.Data ? "In library" : "Not in library");
 ```
 
----
+***
 
 ### `LibraryCheckAllAsync`
 
@@ -132,7 +132,7 @@ if (result.IsSuccess)
         Console.WriteLine($"Item {i}: {(result.Data[i] ? "saved" : "not saved")}");
 ```
 
----
+***
 
 ### `LibraryRemoveAsync`
 
@@ -151,7 +151,7 @@ var result = await spotifyClient.Library.LibraryRemoveAsync(item, cancellationTo
 Console.WriteLine(result.IsSuccess && result.Data ? "Removed" : "Failed");
 ```
 
----
+***
 
 ### `LibraryRemoveAllAsync`
 

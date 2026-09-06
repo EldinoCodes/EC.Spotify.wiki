@@ -6,7 +6,7 @@
 IAuthorizationService authorization = spotifyClient.Authorization;
 ```
 
----
+***
 
 ## Methods
 
@@ -18,7 +18,7 @@ Task<string?> ValidateAsync(CancellationToken cancellationToken = default);
 
 Validates the current authentication state and determines whether user authorization is required.
 
-- **Returns:** A URL string to redirect the user for authorization if authorization is required; otherwise `null` if the user is already authorized.
+*   **Returns:** A URL string to redirect the user for authorization if authorization is required; otherwise `null` if the user is already authorized.
 
 **Usage example:**
 
@@ -35,7 +35,7 @@ if (!string.IsNullOrEmpty(authUrl))
 return Ok("Authorized");
 ```
 
----
+***
 
 ### `AuthorizationCodeUrl`
 
@@ -45,7 +45,7 @@ string? AuthorizationCodeUrl();
 
 Generates the URL to initiate the OAuth 2.0 authorization code flow. The returned URL includes all required query parameters and should be used to redirect the user agent to the Spotify authorization server.
 
-- **Returns:** A string containing the authorization endpoint URL.
+*   **Returns:** A string containing the authorization endpoint URL.
 
 **Usage example:**
 
@@ -54,7 +54,7 @@ var url = spotifyClient.Authorization.AuthorizationCodeUrl();
 Console.WriteLine($"Visit this URL to authorize: {url}");
 ```
 
----
+***
 
 ### `AuthorizationCodeAddAsync`
 
@@ -64,11 +64,11 @@ Task<bool> AuthorizationCodeAddAsync(string? authorizationCode, string? state = 
 
 Asynchronously adds a new authorization code to the underlying store. This is typically called after the user is redirected back from the Spotify authorization server with a `code` query parameter.
 
-- **Parameters:**
-  - `authorizationCode` — The authorization code received from Spotify's callback.
-  - `state` — Optional state value returned from the authorization server for CSRF validation.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `true` if the authorization code was added successfully; otherwise `false`.
+*   **Parameters:**
+    *   `authorizationCode` — The authorization code received from Spotify's callback.
+    *   `state` — Optional state value returned from the authorization server for CSRF validation.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `true` if the authorization code was added successfully; otherwise `false`.
 
 **Usage example:**
 
@@ -77,7 +77,7 @@ Asynchronously adds a new authorization code to the underlying store. This is ty
 bool success = await spotifyClient.Authorization.AuthorizationCodeAddAsync(code, state, cancellationToken);
 ```
 
----
+***
 
 ### `AuthorizationCodeGetAsync`
 
@@ -87,7 +87,7 @@ Task<string?> AuthorizationCodeGetAsync(CancellationToken cancellationToken = de
 
 Asynchronously retrieves the current authorization code from the store, if one is available.
 
-- **Returns:** The authorization code as a string, or `null` if no code is available.
+*   **Returns:** The authorization code as a string, or `null` if no code is available.
 
 **Usage example:**
 
@@ -100,7 +100,7 @@ if (code is not null)
 }
 ```
 
----
+***
 
 ### `AuthorizationCodeRemoveAsync`
 
@@ -110,7 +110,7 @@ Task<bool> AuthorizationCodeRemoveAsync(CancellationToken cancellationToken = de
 
 Asynchronously removes the current authorization code from the underlying store.
 
-- **Returns:** `true` if the authorization code was successfully removed; otherwise `false`.
+*   **Returns:** `true` if the authorization code was successfully removed; otherwise `false`.
 
 **Usage example:**
 
@@ -123,7 +123,7 @@ if (removed)
 }
 ```
 
----
+***
 
 ### `AuthorizationTokenGetAsync`
 
@@ -133,7 +133,7 @@ Task<AuthToken?> AuthorizationTokenGetAsync(CancellationToken cancellationToken 
 
 Asynchronously retrieves the current authentication token, if available.
 
-- **Returns:** An [`AuthToken`](#authtoken-model) instance if a token exists; otherwise `null`.
+*   **Returns:** An [`AuthToken`](#authtoken-model) instance if a token exists; otherwise `null`.
 
 **Usage example:**
 
@@ -148,7 +148,7 @@ if (token is not null)
 }
 ```
 
----
+***
 
 ### `AuthorizationTokenReset`
 
@@ -158,7 +158,7 @@ Task<bool> AuthorizationTokenReset();
 
 Attempts to reset (invalidate/clear) the current authentication token asynchronously.
 
-- **Returns:** `true` if the token was successfully reset; otherwise `false`.
+*   **Returns:** `true` if the token was successfully reset; otherwise `false`.
 
 **Usage example:**
 
@@ -171,7 +171,7 @@ if (reset)
 }
 ```
 
----
+***
 
 ## AuthToken Model
 
@@ -185,28 +185,26 @@ Returned by `AuthorizationTokenGetAsync`. Represents an OAuth 2.0 access token r
 | `RefreshToken` | `refresh_token` | `string?`| Token used to obtain a new access token when expired.  |
 | `Scope`        | `scope`         | `string?`| Space-separated list of scopes granted by the user.    |
 
----
+***
 
 ## Typical Authorization Flow
 
 The following sequence illustrates the full OAuth 2.0 authorization code flow using `IAuthorizationService`:
 
-```
-1. GET /authorization/validate
-   → Calls ValidateAsync() → returns redirect URL → browser navigates to Spotify login
+    1. GET /authorization/validate
+       → Calls ValidateAsync() → returns redirect URL → browser navigates to Spotify login
 
-2. User logs in and grants access on Spotify's authorization server
+    2. User logs in and grants access on Spotify's authorization server
 
-3. Spotify redirects to GET /authorization/response?code=<code>&state=<state>
-   → Calls AuthorizationCodeAddAsync(code, state) → stores the code
-   → Redirects back to /authorization/validate
+    3. Spotify redirects to GET /authorization/response?code=<code>&state=<state>
+       → Calls AuthorizationCodeAddAsync(code, state) → stores the code
+       → Redirects back to /authorization/validate
 
-4. GET /authorization/validate (again)
-   → Calls ValidateAsync() detects a valid token → returns null → responds with "Authorized"
+    4. GET /authorization/validate (again)
+       → Calls ValidateAsync() detects a valid token → returns null → responds with "Authorized"
 
-5. GET /authorization/token
-   → Calls AuthorizationTokenGetAsync() → returns the active AuthToken
+    5. GET /authorization/token
+       → Calls AuthorizationTokenGetAsync() → returns the active AuthToken
 
-6. POST /authorization/token/reset  (optional)
-   → Calls AuthorizationTokenReset() → clears the stored token
-```
+    6. POST /authorization/token/reset  (optional)
+       → Calls AuthorizationTokenReset() → clears the stored token

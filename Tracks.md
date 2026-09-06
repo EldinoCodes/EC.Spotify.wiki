@@ -6,7 +6,7 @@
 ITrackService tracks = spotifyClient.Tracks;
 ```
 
----
+***
 
 ## Methods
 
@@ -14,7 +14,7 @@ ITrackService tracks = spotifyClient.Tracks;
 |--------|---------|-------------|
 | `TrackGetAsync` | `SpotifyResult<Track>` | Retrieves a single track by ID |
 
----
+***
 
 ### `TrackGetAsync`
 
@@ -24,10 +24,10 @@ Task<SpotifyResult<Track>> TrackGetAsync(string? id, CancellationToken cancellat
 
 Retrieves the details of a Spotify track by its unique identifier asynchronously. Does not throw for missing tracks — check `IsSuccess` on the result.
 
-- **Parameters:**
-  - `id` — The Spotify track ID. Can be null or empty to indicate no track; in such cases, the result will not contain track data.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<Track>` with the track details if found; otherwise, the result indicates failure or not found.
+*   **Parameters:**
+    *   `id` — The Spotify track ID. Can be null or empty to indicate no track; in such cases, the result will not contain track data.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<Track>` with the track details if found; otherwise, the result indicates failure or not found.
 
 **Usage example:**
 
@@ -40,7 +40,7 @@ else
     Console.WriteLine($"Error: {result.Error}");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -63,7 +63,7 @@ var json = await spotifyClient.Tracks.TrackGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `TrackGetRawAsync`
 
@@ -73,10 +73,10 @@ Task<string?> TrackGetRawAsync(string? id, CancellationToken cancellationToken =
 
 Retrieves raw track JSON from Spotify asynchronously by track identifier.
 
-- **Parameters:**
-  - `id` — The Spotify track ID. Can be null or empty to indicate no track; in such cases, the result will not contain track data.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify track ID. Can be null or empty to indicate no track; in such cases, the result will not contain track data.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -85,4 +85,4 @@ var json = await spotifyClient.Tracks.TrackGetRawAsync("1301WleyT98MSxVHPZCA6M",
 Console.WriteLine(json);
 ```
 
----
+***

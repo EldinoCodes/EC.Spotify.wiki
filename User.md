@@ -6,7 +6,7 @@
 IUserService user = spotifyClient.User;
 ```
 
----
+***
 
 ## Methods
 
@@ -24,7 +24,7 @@ IUserService user = spotifyClient.User;
 
 > **Note:** `limit` must be between 1 and 50 for all paginated methods.
 
----
+***
 
 ### `MyAlbumGetAllAsync`
 
@@ -44,7 +44,7 @@ if (result.IsSuccess)
         Console.WriteLine(album.Name);
 ```
 
----
+***
 
 ### `MyAudiobookGetAllAsync`
 
@@ -64,7 +64,7 @@ if (result.IsSuccess)
         Console.WriteLine(audiobook.Name);
 ```
 
----
+***
 
 ### `MyEpisodeGetAllAsync`
 
@@ -84,7 +84,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{episode.Name} — {episode.ReleaseDate}");
 ```
 
----
+***
 
 ### `MyPlaylistGetAllAsync`
 
@@ -104,7 +104,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{playlist.Name} ({playlist.Tracks?.Total} tracks)");
 ```
 
----
+***
 
 ### `MyShowGetAllAsync`
 
@@ -124,7 +124,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{show.Name} — {show.Publisher}");
 ```
 
----
+***
 
 ### `MyTrackGetAllAsync`
 
@@ -144,7 +144,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{track.Name} — {track.Artists?.FirstOrDefault()?.Name}");
 ```
 
----
+***
 
 ### `MyTopItemGetAllAsync`
 
@@ -154,11 +154,11 @@ Task<SpotifyResult<SpotifyPageResult<IPolymorphicItem>>> MyTopItemGetAllAsync(Us
 
 Retrieves a paginated list of the current user's top artists or tracks asynchronously. Requires the `user-top-read` scope.
 
-- **Parameters:**
-  - `userTopType` — The type of top items to retrieve.
-  - `userTopTimeRange` — The time range over which affinity is computed.
-  - `limit` — Maximum number of items to return. Default is `20`.
-  - `offset` — Index of the first item to return. Default is `0`.
+*   **Parameters:**
+    *   `userTopType` — The type of top items to retrieve.
+    *   `userTopTimeRange` — The time range over which affinity is computed.
+    *   `limit` — Maximum number of items to return. Default is `20`.
+    *   `offset` — Index of the first item to return. Default is `0`.
 
 #### `UserTopType` enum
 
@@ -190,7 +190,7 @@ if (result.IsSuccess)
         Console.WriteLine(item.Name);
 ```
 
----
+***
 
 ### `GetFollowingAsync`
 
@@ -220,7 +220,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{artist.Name} ({artist.Followers?.Total} followers)");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -251,7 +251,7 @@ var json = await spotifyClient.User.MyTrackGetAllRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyAlbumGetAllRawAsync`
 
@@ -261,11 +261,11 @@ Task<string?> MyAlbumGetAllRawAsync(int? limit = 20, int? offset = 0, Cancellati
 
 Retrieves raw paginated album JSON for albums saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of albums to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first album to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of albums to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first album to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -274,7 +274,7 @@ var json = await spotifyClient.User.MyAlbumGetAllRawAsync(limit: 20, offset: 0, 
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyAudiobookGetAllRawAsync`
 
@@ -284,11 +284,11 @@ Task<string?> MyAudiobookGetAllRawAsync(int? limit = 20, int? offset = 0, Cancel
 
 Retrieves raw paginated audiobook JSON for audiobooks saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of audiobooks to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first audiobook to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of audiobooks to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first audiobook to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -297,7 +297,7 @@ var json = await spotifyClient.User.MyAudiobookGetAllRawAsync(limit: 20, offset:
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyEpisodeGetAllRawAsync`
 
@@ -307,11 +307,11 @@ Task<string?> MyEpisodeGetAllRawAsync(int? limit = 20, int? offset = 0, Cancella
 
 Retrieves raw paginated episode JSON for episodes saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of episodes to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first episode to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of episodes to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first episode to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -320,7 +320,7 @@ var json = await spotifyClient.User.MyEpisodeGetAllRawAsync(limit: 20, offset: 0
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyPlaylistGetAllRawAsync`
 
@@ -330,11 +330,11 @@ Task<string?> MyPlaylistGetAllRawAsync(int? limit = 20, int? offset = 0, Cancell
 
 Retrieves raw paginated playlist JSON for playlists owned by the current user from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of playlists to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first playlist to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of playlists to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first playlist to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -343,7 +343,7 @@ var json = await spotifyClient.User.MyPlaylistGetAllRawAsync(limit: 20, offset: 
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyShowGetAllRawAsync`
 
@@ -353,11 +353,11 @@ Task<string?> MyShowGetAllRawAsync(int? limit = 20, int? offset = 0, Cancellatio
 
 Retrieves raw paginated show JSON for shows saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of shows to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first show to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of shows to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first show to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -366,7 +366,7 @@ var json = await spotifyClient.User.MyShowGetAllRawAsync(limit: 20, offset: 0, c
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyTrackGetAllRawAsync`
 
@@ -376,11 +376,11 @@ Task<string?> MyTrackGetAllRawAsync(int? limit = 20, int? offset = 0, Cancellati
 
 Retrieves raw paginated track JSON for tracks saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of tracks to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first track to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of tracks to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first track to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -389,7 +389,7 @@ var json = await spotifyClient.User.MyTrackGetAllRawAsync(limit: 20, offset: 0, 
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyTopItemGetAllRawAsync`
 
@@ -399,13 +399,13 @@ Task<string?> MyTopItemGetAllRawAsync(UserTopType? type = default, string? timeR
 
 Retrieves raw paginated top item JSON for the current user from Spotify asynchronously. Top items are computed from a selected period of time (all time, recent, or custom range).
 
-- **Parameters:**
-  - `type` — The type of item to retrieve top items for. Default is `UserTopType.Track`.
-  - `timeRange` — The time range over which to compute top items. Options: `long_term`, `medium_term`, `short_term`. Default is `null`.
-  - `limit` — Maximum number of items to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first item to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `type` — The type of item to retrieve top items for. Default is `UserTopType.Track`.
+    *   `timeRange` — The time range over which to compute top items. Options: `long_term`, `medium_term`, `short_term`. Default is `null`.
+    *   `limit` — Maximum number of items to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first item to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -414,7 +414,7 @@ var json = await spotifyClient.User.MyTopItemGetAllRawAsync(UserTopType.Track, "
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `GetFollowingRawAsync`
 
@@ -424,12 +424,12 @@ Task<string?> GetFollowingRawAsync(string? type = default, string? after = defau
 
 Retrieves raw paginated followed artist JSON for the current user from Spotify asynchronously. Requires the `user-follow-read` scope.
 
-- **Parameters:**
-  - `type` — The type of item to retrieve followed items for. Must be `artist`. Default is `null`.
-  - `after` — The cursor position in the list of followed items. Used for pagination.
-  - `limit` — Maximum number of items to return. Must be between 1 and 50. Default is `20`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `type` — The type of item to retrieve followed items for. Must be `artist`. Default is `null`.
+    *   `after` — The cursor position in the list of followed items. Used for pagination.
+    *   `limit` — Maximum number of items to return. Must be between 1 and 50. Default is `20`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -438,4 +438,4 @@ var json = await spotifyClient.User.GetFollowingRawAsync("artist", limit: 20, of
 Console.WriteLine(json);
 ```
 
----
+***

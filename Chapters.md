@@ -6,7 +6,7 @@
 IChapterService chapters = spotifyClient.Chapters;
 ```
 
----
+***
 
 ## Methods
 
@@ -14,7 +14,7 @@ IChapterService chapters = spotifyClient.Chapters;
 |--------|---------|-------------|
 | `ChapterGetAsync` | `SpotifyResult<Chapter>` | Retrieves a single audiobook chapter by ID |
 
----
+***
 
 ### `ChapterGetAsync`
 
@@ -24,10 +24,10 @@ Task<SpotifyResult<Chapter>> ChapterGetAsync(string? id, CancellationToken cance
 
 Retrieves the details of a Spotify audiobook chapter by its unique identifier asynchronously. Does not block the calling thread. If the chapter ID does not exist or is invalid, the result indicates an error or not found.
 
-- **Parameters:**
-  - `id` — The Spotify chapter ID. Can be null or empty to indicate an invalid request.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<Chapter>` with the chapter details if found; otherwise, the result indicates an error or not found.
+*   **Parameters:**
+    *   `id` — The Spotify chapter ID. Can be null or empty to indicate an invalid request.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<Chapter>` with the chapter details if found; otherwise, the result indicates an error or not found.
 
 **Usage example:**
 
@@ -40,7 +40,7 @@ else
     Console.WriteLine($"Error: {result.Error}");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -63,7 +63,7 @@ var json = await spotifyClient.Chapters.ChapterGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `ChapterGetRawAsync`
 
@@ -73,10 +73,10 @@ Task<string?> ChapterGetRawAsync(string? id, CancellationToken cancellationToken
 
 Retrieves raw chapter JSON from Spotify asynchronously by chapter identifier.
 
-- **Parameters:**
-  - `id` — The Spotify chapter ID. Can be null or empty to indicate an invalid request.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify chapter ID. Can be null or empty to indicate an invalid request.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -85,4 +85,4 @@ var json = await spotifyClient.Chapters.ChapterGetRawAsync("0D5wENdkdwbqlrHoaJ9g
 Console.WriteLine(json);
 ```
 
----
+***

@@ -6,7 +6,7 @@
 IPlayerService player = spotifyClient.Player;
 ```
 
----
+***
 
 ## Methods
 
@@ -27,7 +27,7 @@ IPlayerService player = spotifyClient.Player;
 | `ShuffleAsync` | `user-modify-playback-state` | `SpotifyResult<bool>` | Enables or disables shuffle |
 | `VolumeAsync` | `user-modify-playback-state` | `SpotifyResult<bool>` | Sets the playback volume |
 
----
+***
 
 ### `QueueGetAsync`
 
@@ -50,7 +50,7 @@ if (result.IsSuccess)
 }
 ```
 
----
+***
 
 ### `QueueAddAsync`
 
@@ -60,9 +60,9 @@ Task<SpotifyResult<bool>> QueueAddAsync(string? trackId, string? deviceId = null
 
 Adds the specified track to the playback queue on the user's Spotify account asynchronously. Does not start playback. Requires the `user-modify-playback-state` scope.
 
-- **Parameters:**
-  - `trackId` — The Spotify track ID to add to the queue.
-  - `deviceId` — Target device ID. If null, the user's currently active device is used.
+*   **Parameters:**
+    *   `trackId` — The Spotify track ID to add to the queue.
+    *   `deviceId` — Target device ID. If null, the user's currently active device is used.
 
 **Usage example:**
 
@@ -71,7 +71,7 @@ var result = await spotifyClient.Player.QueueAddAsync("1301WleyT98MSxVHPZCA6M", 
 Console.WriteLine(result.Data ? "Queued" : "Failed to queue");
 ```
 
----
+***
 
 ### `DeviceGetAllAsync`
 
@@ -91,7 +91,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{device.Name} ({device.Type}) — Active: {device.IsActive}");
 ```
 
----
+***
 
 ### `TransferAsync`
 
@@ -101,9 +101,9 @@ Task<SpotifyResult<bool>> TransferAsync(string? deviceId, bool play = false, Can
 
 Transfers playback to the specified device asynchronously, optionally starting playback immediately. Requires the `user-modify-playback-state` scope.
 
-- **Parameters:**
-  - `deviceId` — Target device ID. If null, the currently active device is used.
-  - `play` — Set to `true` to start playback immediately on the target device.
+*   **Parameters:**
+    *   `deviceId` — Target device ID. If null, the currently active device is used.
+    *   `play` — Set to `true` to start playback immediately on the target device.
 
 **Usage example:**
 
@@ -112,7 +112,7 @@ var result = await spotifyClient.Player.TransferAsync("abc123deviceId", play: tr
 Console.WriteLine(result.Data ? "Transferred" : "Transfer failed");
 ```
 
----
+***
 
 ### `StateGetAsync`
 
@@ -136,7 +136,7 @@ if (result.IsSuccess)
 }
 ```
 
----
+***
 
 ### `CurrentlyPlayingGetAsync`
 
@@ -155,7 +155,7 @@ if (result.IsSuccess && result.Data?.IsPlaying == true)
     Console.WriteLine($"Currently playing: {result.Data.Item?.Name}");
 ```
 
----
+***
 
 ### `PlayAsync`
 
@@ -165,9 +165,9 @@ Task<SpotifyResult<bool>> PlayAsync(string? deviceId, List<string>? trackUris, C
 
 Starts playback of the specified tracks on the given Spotify device asynchronously. If `trackUris` is null or empty, playback resumes the user's current queue. Requires the `user-modify-playback-state` scope.
 
-- **Parameters:**
-  - `deviceId` — Target device ID. If null, the currently active device is used.
-  - `trackUris` — List of Spotify track URIs to play (e.g. `"spotify:track:1301WleyT98MSxVHPZCA6M"`).
+*   **Parameters:**
+    *   `deviceId` — Target device ID. If null, the currently active device is used.
+    *   `trackUris` — List of Spotify track URIs to play (e.g. `"spotify:track:1301WleyT98MSxVHPZCA6M"`).
 
 **Usage example:**
 
@@ -177,7 +177,7 @@ var result = await spotifyClient.Player.PlayAsync(deviceId: null, trackUris: uri
 Console.WriteLine(result.Data ? "Playback started" : "Failed");
 ```
 
----
+***
 
 ### `PauseAsync`
 
@@ -194,7 +194,7 @@ var result = await spotifyClient.Player.PauseAsync(cancellationToken: cancellati
 Console.WriteLine(result.Data ? "Paused" : "Failed to pause");
 ```
 
----
+***
 
 ### `NextAsync`
 
@@ -211,7 +211,7 @@ var result = await spotifyClient.Player.NextAsync(cancellationToken: cancellatio
 Console.WriteLine(result.Data ? "Skipped to next" : "Failed");
 ```
 
----
+***
 
 ### `PreviousAsync`
 
@@ -228,7 +228,7 @@ var result = await spotifyClient.Player.PreviousAsync(cancellationToken: cancell
 Console.WriteLine(result.Data ? "Skipped to previous" : "Failed");
 ```
 
----
+***
 
 ### `SeekAsync`
 
@@ -238,9 +238,9 @@ Task<SpotifyResult<bool>> SeekAsync(int positionMs, string? deviceId = null, Can
 
 Seeks to the specified position in the currently playing track. Does not start playback if the player is paused. Requires the `user-modify-playback-state` scope.
 
-- **Parameters:**
-  - `positionMs` — The position in milliseconds to seek to. Must be between 0 and the track's duration.
-  - `deviceId` — Target device ID. If null, the currently active device is used.
+*   **Parameters:**
+    *   `positionMs` — The position in milliseconds to seek to. Must be between 0 and the track's duration.
+    *   `deviceId` — Target device ID. If null, the currently active device is used.
 
 **Usage example:**
 
@@ -250,7 +250,7 @@ var result = await spotifyClient.Player.SeekAsync(90_000, cancellationToken: can
 Console.WriteLine(result.Data ? "Seeked" : "Failed");
 ```
 
----
+***
 
 ### `RepeatAsync`
 
@@ -275,7 +275,7 @@ var result = await spotifyClient.Player.RepeatAsync(PlayerRepeatMode.Track, canc
 Console.WriteLine(result.Data ? "Repeat set" : "Failed");
 ```
 
----
+***
 
 ### `ShuffleAsync`
 
@@ -299,7 +299,7 @@ var result = await spotifyClient.Player.ShuffleAsync(PlayerShuffleMode.On, cance
 Console.WriteLine(result.Data ? "Shuffle on" : "Failed");
 ```
 
----
+***
 
 ### `VolumeAsync`
 
@@ -309,9 +309,9 @@ Task<SpotifyResult<bool>> VolumeAsync(int volumePercent, string? deviceId = null
 
 Sets the playback volume for the specified Spotify device asynchronously. Does not change playback state. Requires the `user-modify-playback-state` scope.
 
-- **Parameters:**
-  - `volumePercent` — Desired volume level as a percentage (0–100).
-  - `deviceId` — Target device ID. If null, the currently active device is used.
+*   **Parameters:**
+    *   `volumePercent` — Desired volume level as a percentage (0–100).
+    *   `deviceId` — Target device ID. If null, the currently active device is used.
 
 **Usage example:**
 

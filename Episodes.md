@@ -8,7 +8,7 @@
 IEpisodeService episodes = spotifyClient.Episodes;
 ```
 
----
+***
 
 ## Methods
 
@@ -17,7 +17,7 @@ IEpisodeService episodes = spotifyClient.Episodes;
 | `EpisodeGetAsync` | — | `SpotifyResult<Episode>` | Retrieves a single episode by ID |
 | `MyEpisodeGetAllAsync` | `user-library-read` | `SpotifyResult<SpotifyPageResult<Episode>>` | Retrieves user's saved episodes |
 
----
+***
 
 ### `EpisodeGetAsync`
 
@@ -27,10 +27,10 @@ Task<SpotifyResult<Episode>> EpisodeGetAsync(string? id, CancellationToken cance
 
 Retrieves the details of a Spotify episode by its unique identifier asynchronously. Requires the `user-read-playback-position` scope. The operation may fail if the episode does not exist or if the ID is invalid.
 
-- **Parameters:**
-  - `id` — The Spotify episode ID. Can be null or invalid; in such cases, the result will indicate an error.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<Episode>` with the episode details if found; otherwise, an error result.
+*   **Parameters:**
+    *   `id` — The Spotify episode ID. Can be null or invalid; in such cases, the result will indicate an error.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<Episode>` with the episode details if found; otherwise, an error result.
 
 **Usage example:**
 
@@ -43,7 +43,7 @@ else
     Console.WriteLine($"Error: {result.Error}");
 ```
 
----
+***
 
 ### `MyEpisodeGetAllAsync`
 
@@ -53,11 +53,11 @@ Task<SpotifyResult<SpotifyPageResult<Episode>>> MyEpisodeGetAllAsync(int? limit 
 
 Retrieves a paginated list of episodes saved in the current user's library asynchronously. Requires the `user-library-read` scope.
 
-- **Parameters:**
-  - `limit` — Maximum number of episodes to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first episode to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<SpotifyPageResult<Episode>>` containing the user's saved episodes.
+*   **Parameters:**
+    *   `limit` — Maximum number of episodes to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first episode to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<SpotifyPageResult<Episode>>` containing the user's saved episodes.
 
 **Usage example:**
 
@@ -69,7 +69,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{episode.Name} — {episode.ReleaseDate}");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -93,7 +93,7 @@ var json = await spotifyClient.Episodes.EpisodeGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `EpisodeGetRawAsync`
 
@@ -103,10 +103,10 @@ Task<string?> EpisodeGetRawAsync(string? id, CancellationToken cancellationToken
 
 Retrieves raw episode JSON from Spotify asynchronously by episode identifier.
 
-- **Parameters:**
-  - `id` — The Spotify episode ID. Can be null or invalid; in such cases, the result will indicate an error.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify episode ID. Can be null or invalid; in such cases, the result will indicate an error.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -115,7 +115,7 @@ var json = await spotifyClient.Episodes.EpisodeGetRawAsync("512ojhOuo1ktJprKbVcK
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyEpisodeGetAllRawAsync`
 
@@ -125,11 +125,11 @@ Task<string?> MyEpisodeGetAllRawAsync(int? limit = 20, int? offset = 0, Cancella
 
 Retrieves raw paginated episode JSON for episodes saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of episodes to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first episode to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of episodes to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first episode to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -138,4 +138,4 @@ var json = await spotifyClient.Episodes.MyEpisodeGetAllRawAsync(limit: 20, offse
 Console.WriteLine(json);
 ```
 
----
+***

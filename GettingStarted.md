@@ -2,23 +2,25 @@
 
 EC.Spotify is a .NET client library for the Spotify Web API. It provides strongly-typed access to albums, artists, tracks, playlists, playback control, library management, and more — all wired up through a single `ISpotifyClient` interface and standard .NET dependency injection.
 
----
+***
 
 ## Installation
 
 Install the package from NuGet:
 
 ### Package Manager Console
+
 ```powershell
 Install-Package EC.Spotify
 ```
 
 ### .NET CLI
+
 ```bash
 dotnet add package EC.Spotify
 ```
 
----
+***
 
 ## Configuration
 
@@ -32,7 +34,7 @@ EC.Spotify is configured through `SpotifyOptions`. All properties map directly t
 | `Scopes` | `List<string>` | The OAuth scopes your application requires |
 | `VerboseLogging` | `bool` | Enables debug-level logging for each request |
 
----
+***
 
 ## Registration
 
@@ -61,6 +63,7 @@ builder.Services.AddSpotify(options =>
 ### Option 2 — `appsettings.json` Configuration Section
 
 **`appsettings.json`:**
+
 ```json
 {
   "Spotify": {
@@ -78,6 +81,7 @@ builder.Services.AddSpotify(options =>
 ```
 
 **`Program.cs`:**
+
 ```csharp
 using EC.Spotify;
 
@@ -86,7 +90,7 @@ builder.Services.AddSpotify(builder.Configuration.GetSection("Spotify"));
 
 Both approaches register all EC.Spotify services as singletons, including `ISpotifyClient`, which is the primary entry point for the entire library.
 
----
+***
 
 ## Scopes
 
@@ -107,7 +111,7 @@ Common scopes used across EC.Spotify services:
 | `playlist-modify-private` | `Playlists.PlaylistItemAddAsync`, `Playlists.PlaylistDetailUpdateAsync`, etc. |
 | `ugc-image-upload` | `Playlists.PlaylistImageAddAsync` |
 
----
+***
 
 ## Authorization
 
@@ -115,7 +119,7 @@ EC.Spotify uses the **OAuth 2.0 Authorization Code Flow**. This requires redirec
 
 The entry point for this entire flow is a single method: **`ValidateAsync`**.
 
----
+***
 
 ### `ValidateAsync`
 
@@ -134,10 +138,10 @@ Task<string?> ValidateAsync(CancellationToken cancellationToken = default);
 
 **What `ValidateAsync` does internally:**
 
-1. Generates a Spotify authorization URL (with a CSRF `state` parameter stored in cache).
-2. Checks whether an authorization code is already stored. If not, returns the authorization URL.
-3. If a code exists, attempts to retrieve or exchange it for an access token. If that fails, returns the authorization URL.
-4. If a valid token is present, returns `null` — authorization is complete.
+1.  Generates a Spotify authorization URL (with a CSRF `state` parameter stored in cache).
+2.  Checks whether an authorization code is already stored. If not, returns the authorization URL.
+3.  If a code exists, attempts to retrieve or exchange it for an access token. If that fails, returns the authorization URL.
+4.  If a valid token is present, returns `null` — authorization is complete.
 
 Token refresh is handled automatically. You do not need to manage token expiry manually.
 
@@ -158,7 +162,7 @@ public async Task<IActionResult> ValidateAsync(CancellationToken cancellationTok
 }
 ```
 
----
+***
 
 ### Authorization Flow — Step by Step
 
@@ -176,9 +180,7 @@ if (!string.IsNullOrEmpty(authUrl))
 
 Spotify prompts the user to log in and approve the requested scopes. On approval, Spotify redirects the user back to your configured `RedirectUri` with `code` and `state` query parameters appended.
 
-```
-https://localhost:5001/authorization/response?code=AQD...&state=abc123
-```
+    https://localhost:5001/authorization/response?code=AQD...&state=abc123
 
 #### Step 3 — Handle the callback
 
@@ -208,7 +210,7 @@ var authUrl = await _spotifyClient.Authorization.ValidateAsync(cancellationToken
 return Ok("Authorized");
 ```
 
----
+***
 
 ### Complete Authorization Controller Example
 
@@ -242,35 +244,33 @@ public class AuthorizationController(ISpotifyClient spotifyClient) : ControllerB
 }
 ```
 
----
+***
 
 ### Authorization Flow Diagram
 
-```
-Your App                    EC.Spotify                     Spotify
-   |                            |                             |
-   |-- GET /validate ---------->|                             |
-   |                            |-- ValidateAsync() --------->|
-   |                            |   (no code stored)          |
-   |<-- Redirect(authUrl) ------|                             |
-   |                            |                             |
-   |-- GET authUrl (browser) -------------------------------->|
-   |                            |                             |
-   |<-- Redirect to /response?code=...&state=... -------------|
-   |                            |                             |
-   |-- GET /response ---------->|                             |
-   |                            |-- AuthorizationCodeAddAsync |
-   |<-- Redirect /validate -----|   (code + state stored)     |
-   |                            |                             |
-   |-- GET /validate ---------->|                             |
-   |                            |-- ValidateAsync() --------->|
-   |                            |   (code found)              |
-   |                            |-- Exchange code for token ->|
-   |                            |<-- AccessToken + Refresh ---|
-   |<-- 200 OK "Authorized" ----|                             |
-```
+    Your App                    EC.Spotify                     Spotify
+       |                            |                             |
+       |-- GET /validate ---------->|                             |
+       |                            |-- ValidateAsync() --------->|
+       |                            |   (no code stored)          |
+       |<-- Redirect(authUrl) ------|                             |
+       |                            |                             |
+       |-- GET authUrl (browser) -------------------------------->|
+       |                            |                             |
+       |<-- Redirect to /response?code=...&state=... -------------|
+       |                            |                             |
+       |-- GET /response ---------->|                             |
+       |                            |-- AuthorizationCodeAddAsync |
+       |<-- Redirect /validate -----|   (code + state stored)     |
+       |                            |                             |
+       |-- GET /validate ---------->|                             |
+       |                            |-- ValidateAsync() --------->|
+       |                            |   (code found)              |
+       |                            |-- Exchange code for token ->|
+       |                            |<-- AccessToken + Refresh ---|
+       |<-- 200 OK "Authorized" ----|                             |
 
----
+***
 
 ### Additional Authorization Methods
 
@@ -284,7 +284,7 @@ These are available via `ISpotifyClient.Authorization` but are typically not nee
 | `AuthorizationTokenGetAsync()` | Returns the current `AuthToken` (access token, refresh token, expiry, scopes), or `null` if not authorized. |
 | `AuthorizationTokenReset()` | Clears the cached token, forcing re-authorization on the next `Validate` call. |
 
----
+***
 
 ## Making API Calls
 

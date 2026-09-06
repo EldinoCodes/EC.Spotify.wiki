@@ -6,7 +6,7 @@
 IAlbumService albums = spotifyClient.Albums;
 ```
 
----
+***
 
 ## Methods
 
@@ -16,7 +16,7 @@ IAlbumService albums = spotifyClient.Albums;
 | `AlbumTrackGetAllAsync` | `SpotifyResult<SpotifyPageResult<Track>>` | Retrieves a paginated list of tracks for an album |
 | `MyAlbumGetAllAsync` | `SpotifyResult<SpotifyPageResult<Album>>` | Retrieves user's saved albums |
 
----
+***
 
 ### `AlbumGetAsync`
 
@@ -26,10 +26,10 @@ Task<SpotifyResult<Album>> AlbumGetAsync(string? id, CancellationToken cancellat
 
 Retrieves album details from Spotify asynchronously by album identifier. Does not throw for missing albums — check `IsSuccess` on the result.
 
-- **Parameters:**
-  - `id` — The Spotify album ID. If null or empty, the result will indicate failure.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<Album>` with album details if found; otherwise, the result indicates failure.
+*   **Parameters:**
+    *   `id` — The Spotify album ID. If null or empty, the result will indicate failure.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<Album>` with album details if found; otherwise, the result indicates failure.
 
 **Usage example:**
 
@@ -42,7 +42,7 @@ else
     Console.WriteLine($"Error: {result.Error}");
 ```
 
----
+***
 
 ### `AlbumTrackGetAllAsync`
 
@@ -52,12 +52,12 @@ Task<SpotifyResult<SpotifyPageResult<Track>>> AlbumTrackGetAllAsync(string? id, 
 
 Retrieves a paginated list of tracks for the specified album from Spotify asynchronously.
 
-- **Parameters:**
-  - `id` — The Spotify album ID.
-  - `limit` — Maximum number of tracks to return. Default is `20`.
-  - `offset` — Index of the first track to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<SpotifyPageResult<Track>>` containing the page of tracks.
+*   **Parameters:**
+    *   `id` — The Spotify album ID.
+    *   `limit` — Maximum number of tracks to return. Default is `20`.
+    *   `offset` — Index of the first track to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<SpotifyPageResult<Track>>` containing the page of tracks.
 
 **Usage example:**
 
@@ -69,7 +69,7 @@ if (result.IsSuccess)
         Console.WriteLine(track.Name);
 ```
 
----
+***
 
 ### `MyAlbumGetAllAsync`
 
@@ -79,11 +79,11 @@ Task<string?> MyAlbumGetAllAsync(int? limit = 20, int? offset = 0, CancellationT
 
 Retrieves raw paginated album JSON for albums saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of albums to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first album to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<SpotifyPageResult<Album>>` containing the page of albums.
+*   **Parameters:**
+    *   `limit` — Maximum number of albums to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first album to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<SpotifyPageResult<Album>>` containing the page of albums.
 
 **Usage example:**
 
@@ -95,7 +95,7 @@ if (result.IsSuccess)
         Console.WriteLine(album.Name);
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -120,7 +120,7 @@ var json = await spotifyClient.Albums.AlbumGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -146,7 +146,7 @@ var json = await spotifyClient.Albums.AlbumGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `AlbumGetRawAsync`
 
@@ -156,10 +156,10 @@ Task<string?> AlbumGetRawAsync(string? id, CancellationToken cancellationToken =
 
 Retrieves raw album JSON from Spotify asynchronously by album identifier.
 
-- **Parameters:**
-  - `id` — The Spotify album identifier. If null or empty, the request will not be sent.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify album identifier. If null or empty, the request will not be sent.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -168,7 +168,7 @@ var json = await spotifyClient.Albums.AlbumGetRawAsync("4aawyAB9vmqN3uQ7FjRGTy",
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `AlbumTrackGetAllRawAsync`
 
@@ -178,12 +178,12 @@ Task<string?> AlbumTrackGetAllRawAsync(string? id, int? limit = 20, int? offset 
 
 Retrieves raw paginated track JSON for the specified album from Spotify asynchronously.
 
-- **Parameters:**
-  - `id` — The Spotify album identifier. If null, no tracks will be returned.
-  - `limit` — Maximum number of tracks to return. Must be a positive integer. Default is `20`.
-  - `offset` — Index of the first track to return. Used for pagination. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify album identifier. If null, no tracks will be returned.
+    *   `limit` — Maximum number of tracks to return. Must be a positive integer. Default is `20`.
+    *   `offset` — Index of the first track to return. Used for pagination. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -192,7 +192,7 @@ var json = await spotifyClient.Albums.AlbumTrackGetAllRawAsync("4aawyAB9vmqN3uQ7
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyAlbumGetAllRawAsync`
 
@@ -203,11 +203,11 @@ Task<string?> MyAlbumGetAllRawAsync(int? limit = 20, int? offset = 0, Cancellati
 
 Retrieves raw paginated album JSON for albums saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of albums to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first album to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of albums to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first album to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -216,7 +216,7 @@ var json = await spotifyClient.Albums.MyAlbumGetAllRawAsync(limit: 20, offset: 0
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `NewReleasesGetRawAsync`
 
@@ -226,11 +226,11 @@ Task<string?> NewReleasesGetRawAsync(int? limit = 20, int? offset = 0, Cancellat
 
 Retrieves raw JSON for new album releases from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of items to return. Default is `20`.
-  - `offset` — Index of the first item to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of items to return. Default is `20`.
+    *   `offset` — Index of the first item to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -239,4 +239,4 @@ var json = await spotifyClient.Albums.NewReleasesGetRawAsync(limit: 20, offset: 
 Console.WriteLine(json);
 ```
 
----
+***

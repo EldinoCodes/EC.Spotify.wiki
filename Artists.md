@@ -6,7 +6,7 @@
 IArtistService artists = spotifyClient.Artists;
 ```
 
----
+***
 
 ## Methods
 
@@ -15,7 +15,7 @@ IArtistService artists = spotifyClient.Artists;
 | `ArtistGetAsync` | `SpotifyResult<Artist>` | Retrieves a single artist by ID |
 | `ArtistAlbumGetAllAsync` | `SpotifyResult<SpotifyPageResult<Album>>` | Retrieves a paginated, optionally filtered list of albums for an artist |
 
----
+***
 
 ### `ArtistGetAsync`
 
@@ -25,10 +25,10 @@ Task<SpotifyResult<Artist>> ArtistGetAsync(string? id, CancellationToken cancell
 
 Retrieves detailed information about a Spotify artist asynchronously by their unique identifier. Does not throw for missing artists — check `IsSuccess` on the result.
 
-- **Parameters:**
-  - `id` — The Spotify artist ID. Can be null or empty to indicate an invalid request.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<Artist>` with the artist's details if found; otherwise, the result indicates failure.
+*   **Parameters:**
+    *   `id` — The Spotify artist ID. Can be null or empty to indicate an invalid request.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<Artist>` with the artist's details if found; otherwise, the result indicates failure.
 
 **Usage example:**
 
@@ -41,7 +41,7 @@ else
     Console.WriteLine($"Error: {result.Error}");
 ```
 
----
+***
 
 ### `ArtistAlbumGetAllAsync`
 
@@ -51,13 +51,13 @@ Task<SpotifyResult<SpotifyPageResult<Album>>> ArtistAlbumGetAllAsync(string? id,
 
 Retrieves a paged list of albums for the specified artist from the Spotify catalog asynchronously. Supports filtering by `AlbumType` — a `[Flags]` enum allowing combinations.
 
-- **Parameters:**
-  - `id` — The Spotify artist ID.
-  - `albumTypes` — Filter by album type(s). If not specified, all types are included.
-  - `limit` — Maximum number of albums to return. Default is `5`.
-  - `offset` — Index of the first album to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<SpotifyPageResult<Album>>` with the page of albums.
+*   **Parameters:**
+    *   `id` — The Spotify artist ID.
+    *   `albumTypes` — Filter by album type(s). If not specified, all types are included.
+    *   `limit` — Maximum number of albums to return. Default is `5`.
+    *   `offset` — Index of the first album to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<SpotifyPageResult<Album>>` with the page of albums.
 
 #### `AlbumType` enum (`[Flags]`)
 
@@ -83,7 +83,7 @@ if (result.IsSuccess)
         Console.WriteLine($"{album.Name} ({album.AlbumType})");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -107,7 +107,7 @@ var json = await spotifyClient.Artists.ArtistGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `ArtistsGetAllAsync`
 
@@ -117,10 +117,10 @@ Task<SpotifyResult<List<Artist>>> ArtistsGetAllAsync(string ids, CancellationTok
 
 Retrieves details for multiple artists asynchronously by their comma-separated IDs.
 
-- **Parameters:**
-  - `ids` — Comma-separated list of Spotify artist IDs (max 50).
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<List<Artist>>` containing the list of artists.
+*   **Parameters:**
+    *   `ids` — Comma-separated list of Spotify artist IDs (max 50).
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<List<Artist>>` containing the list of artists.
 
 **Usage example:**
 
@@ -132,7 +132,7 @@ if (result.IsSuccess)
         Console.WriteLine(artist.Name);
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -158,7 +158,7 @@ var json = await spotifyClient.Artists.ArtistGetRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `ArtistGetRawAsync`
 
@@ -168,10 +168,10 @@ Task<string?> ArtistGetRawAsync(string? id, CancellationToken cancellationToken 
 
 Retrieves raw artist JSON from Spotify asynchronously by artist identifier.
 
-- **Parameters:**
-  - `id` — The Spotify artist ID to retrieve. Can be null or empty to indicate an invalid request.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify artist ID to retrieve. Can be null or empty to indicate an invalid request.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -180,7 +180,7 @@ var json = await spotifyClient.Artists.ArtistGetRawAsync("0TnOYISbd1XYRBk9myaseg
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `ArtistAlbumGetAllRawAsync`
 
@@ -190,13 +190,13 @@ Task<string?> ArtistAlbumGetAllRawAsync(string? id, AlbumType? albumTypes = defa
 
 Retrieves raw paginated album JSON for the specified artist from Spotify asynchronously.
 
-- **Parameters:**
-  - `id` — The Spotify ID of the artist whose albums are to be retrieved. Can be null to indicate no artist.
-  - `albumTypes` — A filter specifying which types of albums to include in the results.
-  - `limit` — Maximum number of albums to return. Default is `5`.
-  - `offset` — Index of the first album to return. Used for paging. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `id` — The Spotify ID of the artist whose albums are to be retrieved. Can be null to indicate no artist.
+    *   `albumTypes` — A filter specifying which types of albums to include in the results.
+    *   `limit` — Maximum number of albums to return. Default is `5`.
+    *   `offset` — Index of the first album to return. Used for paging. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -205,7 +205,7 @@ var json = await spotifyClient.Artists.ArtistAlbumGetAllRawAsync("0TnOYISbd1XYRB
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `ArtistsGetAllRawAsync`
 
@@ -215,10 +215,10 @@ Task<string?> ArtistsGetAllRawAsync(string ids, CancellationToken cancellationTo
 
 Retrieves raw JSON for multiple artists from Spotify asynchronously.
 
-- **Parameters:**
-  - `ids` — Comma-separated list of Spotify artist IDs (max 50).
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `ids` — Comma-separated list of Spotify artist IDs (max 50).
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -227,7 +227,7 @@ var json = await spotifyClient.Artists.ArtistsGetAllRawAsync("0TnOYISbd1XYRBk9my
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `MyArtistGetAllRawAsync`
 
@@ -238,11 +238,11 @@ Task<string?> MyArtistGetAllRawAsync(int? limit = 20, int? offset = 0, Cancellat
 
 Retrieves raw paginated artist JSON for artists saved in the current user's library from Spotify asynchronously.
 
-- **Parameters:**
-  - `limit` — Maximum number of artists to return. Must be between 1 and 50. Default is `20`.
-  - `offset` — Zero-based index of the first artist to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `limit` — Maximum number of artists to return. Must be between 1 and 50. Default is `20`.
+    *   `offset` — Zero-based index of the first artist to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example:**
 
@@ -251,4 +251,4 @@ var json = await spotifyClient.Artists.MyArtistGetAllRawAsync(limit: 20, offset:
 Console.WriteLine(json);
 ```
 
----
+***

@@ -8,7 +8,7 @@ ISearchService search = spotifyClient.Search;
 
 Results are polymorphic — a single call can return a mix of albums, artists, tracks, playlists, shows, episodes, and audiobooks depending on the `SearchType` flags supplied.
 
----
+***
 
 ## Methods
 
@@ -16,7 +16,7 @@ Results are polymorphic — a single call can return a mix of albums, artists, t
 |--------|---------|-------------|
 | `SearchAsync` | `SpotifyResult<SpotifyPageResult<IPolymorphicItem>>` | Searches the Spotify catalog and returns typed results |
 
----
+***
 
 ## `SearchType` enum (`[Flags]`)
 
@@ -32,7 +32,7 @@ Results are polymorphic — a single call can return a mix of albums, artists, t
 | `Episode` | Search for podcast episodes |
 | `Audiobook` | Search for audiobooks |
 
----
+***
 
 ### `SearchAsync`
 
@@ -42,13 +42,13 @@ Task<SpotifyResult<SpotifyPageResult<IPolymorphicItem>>> SearchAsync(string? que
 
 Performs an asynchronous search against the Spotify catalog using the specified query and search type. Returns a polymorphic page of results matching the query and search type.
 
-- **Parameters:**
-  - `query` — The search query string. Can be null or empty to return no results.
-  - `searchType` — The type(s) of item to search for. If null, a default search type may be used.
-  - `limit` — Maximum number of items to return. Default is `5`.
-  - `offset` — Index of the first item to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** `SpotifyResult<SpotifyPageResult<IPolymorphicItem>>` with paged results.
+*   **Parameters:**
+    *   `query` — The search query string. Can be null or empty to return no results.
+    *   `searchType` — The type(s) of item to search for. If null, a default search type may be used.
+    *   `limit` — Maximum number of items to return. Default is `5`.
+    *   `offset` — Index of the first item to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** `SpotifyResult<SpotifyPageResult<IPolymorphicItem>>` with paged results.
 
 **Usage example — single type:**
 
@@ -75,7 +75,7 @@ if (result.IsSuccess)
         Console.WriteLine($"[{item.GetType().Name}] {item.Name}");
 ```
 
----
+***
 
 ## Raw Methods
 
@@ -100,7 +100,7 @@ var json = await spotifyClient.Search.SearchRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
 
 ### `SearchRawAsync`
 
@@ -110,13 +110,13 @@ Task<string?> SearchRawAsync(string? query, SearchType? searchType = default, in
 
 Performs an asynchronous search against the Spotify catalog and returns the raw JSON response. Results are polymorphic — a single call can return a mix of albums, artists, tracks, playlists, shows, episodes, and audiobooks depending on the `SearchType` flags supplied.
 
-- **Parameters:**
-  - `query` — The search query string. Can be null or empty to return no results.
-  - `searchType` — The type(s) of item to search for. If null, a default search type may be used.
-  - `limit` — Maximum number of items to return. Default is `5`.
-  - `offset` — Index of the first item to return. Default is `0`.
-  - `cancellationToken` — Token to cancel the operation.
-- **Returns:** Raw JSON string, or `null` if no content was returned.
+*   **Parameters:**
+    *   `query` — The search query string. Can be null or empty to return no results.
+    *   `searchType` — The type(s) of item to search for. If null, a default search type may be used.
+    *   `limit` — Maximum number of items to return. Default is `5`.
+    *   `offset` — Index of the first item to return. Default is `0`.
+    *   `cancellationToken` — Token to cancel the operation.
+*   **Returns:** Raw JSON string, or `null` if no content was returned.
 
 **Usage example — single type:**
 
@@ -138,6 +138,9 @@ var json = await spotifyClient.Search.SearchRawAsync(
 Console.WriteLine(json);
 ```
 
----
+***
+
 Console.WriteLine(json);
+
+```
 ```

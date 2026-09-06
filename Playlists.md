@@ -6,7 +6,7 @@
 IPlaylistService playlists = spotifyClient.Playlists;
 ```
 
----
+***
 
 ## Methods
 
@@ -21,7 +21,7 @@ IPlaylistService playlists = spotifyClient.Playlists;
 | `PlaylistItemRemoveAllAsync` | `playlist-modify-public`, `playlist-modify-private` | `SpotifyResult<List<PlaylistSnapshot>>` | Removes multiple items from a playlist |
 | `PlaylistImageAddAsync` | `ugc-image-upload`, `playlist-modify-public`, `playlist-modify-private` | `SpotifyResult<bool>` | Adds or replaces the playlist cover image |
 
----
+***
 
 ### `PlaylistGetAsync`
 
@@ -40,7 +40,7 @@ if (result.IsSuccess)
     Console.WriteLine($"{result.Data?.Name} — {result.Data?.Description}");
 ```
 
----
+***
 
 ### `PlaylistItemGetAllAsync`
 
@@ -50,10 +50,10 @@ Task<SpotifyResult<PlaylistPageResult>> PlaylistItemGetAllAsync(string? id, int?
 
 Retrieves a paged list of items from the specified Spotify playlist asynchronously. Requires the `playlist-read-private` scope.
 
-- **Parameters:**
-  - `id` — The Spotify playlist ID.
-  - `limit` — Maximum number of items to return. Default is `20`.
-  - `offset` — Index of the first item to return. Default is `0`.
+*   **Parameters:**
+    *   `id` — The Spotify playlist ID.
+    *   `limit` — Maximum number of items to return. Default is `20`.
+    *   `offset` — Index of the first item to return. Default is `0`.
 
 **Usage example:**
 
@@ -65,7 +65,7 @@ if (result.IsSuccess)
         Console.WriteLine(track.Track?.Name);
 ```
 
----
+***
 
 ### `PlaylistDetailUpdateAsync`
 
@@ -75,9 +75,9 @@ Task<SpotifyResult<bool>> PlaylistDetailUpdateAsync(string? id, PlaylistDetail? 
 
 Asynchronously updates the details of an existing playlist. Requires `playlist-modify-public` and `playlist-modify-private` scopes.
 
-- **Parameters:**
-  - `id` — The Spotify playlist ID.
-  - `playlistDetail` — Object containing the new name, description, and/or public status to apply.
+*   **Parameters:**
+    *   `id` — The Spotify playlist ID.
+    *   `playlistDetail` — Object containing the new name, description, and/or public status to apply.
 
 **Usage example:**
 
@@ -88,7 +88,7 @@ var result = await spotifyClient.Playlists.PlaylistDetailUpdateAsync("37i9dQZF1D
 Console.WriteLine(result.Data ? "Updated" : "Failed");
 ```
 
----
+***
 
 ### `PlaylistItemAddAsync`
 
@@ -108,7 +108,7 @@ if (result.IsSuccess)
     Console.WriteLine($"Added at position 0. Snapshot: {result.Data?.SnapshotId}");
 ```
 
----
+***
 
 ### `PlaylistItemAddAllAsync`
 
@@ -134,7 +134,7 @@ if (result.IsSuccess)
         Console.WriteLine($"Snapshot: {snapshot.SnapshotId}");
 ```
 
----
+***
 
 ### `PlaylistItemRemoveAsync`
 
@@ -154,7 +154,7 @@ if (result.IsSuccess)
     Console.WriteLine($"Removed. Snapshot: {result.Data?.SnapshotId}");
 ```
 
----
+***
 
 ### `PlaylistItemRemoveAllAsync`
 
@@ -180,7 +180,7 @@ if (result.IsSuccess)
         Console.WriteLine($"Snapshot: {snapshot.SnapshotId}");
 ```
 
----
+***
 
 ### `PlaylistImageAddAsync`
 
@@ -199,7 +199,7 @@ var result = await spotifyClient.Playlists.PlaylistImageAddAsync("37i9dQZF1DXcBW
 Console.WriteLine(result.Data ? "Image updated" : "Failed");
 ```
 
----
+***
 
 ### `PlaylistImageGetAllAsync`
 
@@ -219,4 +219,4 @@ if (result.IsSuccess)
         Console.WriteLine($"{image.Url} ({image.Width}x{image.Height})");
 ```
 
----
+***
